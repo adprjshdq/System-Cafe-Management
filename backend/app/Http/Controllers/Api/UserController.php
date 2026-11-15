@@ -26,7 +26,7 @@ class UserController extends Controller
             $search = $request->search;
             $query->where(function ($q) use ($search) {
                 $q->where('name', 'like', "%{$search}%")
-                  ->orWhere('email', 'like', "%{$search}%");
+                    ->orWhere('email', 'like', "%{$search}%");
             });
         }
 
@@ -51,7 +51,7 @@ class UserController extends Controller
             'name' => 'required|string|max:255',
             'email' => 'required|string|email|max:255|unique:users,email',
             'password' => 'required|string|min:6',
-            'role' => ['required', Rule::in(['admin', 'cashier', 'kitchen', 'waiter'])],
+            'role' => ['required', Rule::in(['admin', 'cashier', 'kitchen'])],
             'is_active' => 'boolean',
         ]);
 
@@ -87,11 +87,11 @@ class UserController extends Controller
             'name' => 'required|string|max:255',
             'email' => ['required', 'string', 'email', 'max:255', Rule::unique('users', 'email')->ignore($user->id)],
             'password' => 'nullable|string|min:6',
-            'role' => ['required', Rule::in(['admin', 'cashier', 'kitchen', 'waiter'])],
+            'role' => ['required', Rule::in(['admin', 'cashier', 'kitchen'])],
             'is_active' => 'boolean',
         ]);
 
-        if (!empty($validated['password'])) {
+        if (! empty($validated['password'])) {
             $validated['password'] = Hash::make($validated['password']);
         } else {
             unset($validated['password']);
@@ -115,7 +115,7 @@ class UserController extends Controller
      */
     public function toggleStatus(User $user): JsonResponse
     {
-        $user->is_active = !$user->is_active;
+        $user->is_active = ! $user->is_active;
         $user->save();
 
         return response()->json([

@@ -70,9 +70,9 @@ Route::prefix('v1')->group(function () {
         Route::delete('/orders/{order}', [OrderController::class, 'destroy'])
             ->middleware('role:admin');
 
-        // Buat pesanan: kasir & pelayan (POS dari meja).
+        // Buat pesanan: kasir (POS dari meja).
         Route::post('/orders', [OrderController::class, 'store'])
-            ->middleware('role:cashier,waiter');
+            ->middleware('role:cashier');
 
         // Ubah status pesanan/item: kasir & dapur.
         Route::patch('/orders/{order}/status', [OrderController::class, 'updateStatus'])

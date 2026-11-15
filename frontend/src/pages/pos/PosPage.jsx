@@ -6,17 +6,14 @@ import {
   AlertCircle,
   ChevronUp,
   Search,
-  Send,
 } from 'lucide-react';
 import api from '../../services/api';
-import { useAuth } from '../../context/AuthContext';
 import { useCart } from '../../context/CartContext';
 import { formatCurrency, formatDateTime } from '../../utils/formatters';
 import ProductCard from './ProductCard';
 import SearchBox from './SearchBox';
 import CartPanel from './CartPanel';
 import CheckoutDialog from './CheckoutDialog';
-import SendOrderDialog from './SendOrderDialog';
 import { getMenuStatus, STATUS_DOT_CLASSES } from './posUtils';
 import DataStateNotice from '../../components/DataStateNotice';
 
@@ -36,12 +33,10 @@ export default function PosPage() {
 
   // Modals
   const [isCheckoutOpen, setIsCheckoutOpen] = useState(false);
-  const [isSendOrderOpen, setIsSendOrderOpen] = useState(false);
   const [isReceiptOpen, setIsReceiptOpen] = useState(false);
   const [completedOrder, setCompletedOrder] = useState(null);
   const [processing, setProcessing] = useState(false);
   const [checkoutError, setCheckoutError] = useState('');
-  const [sendOrderError, setSendOrderError] = useState('');
 
   // Payment State
   const [paymentMethod, setPaymentMethod] = useState('cash');
@@ -70,11 +65,6 @@ export default function PosPage() {
     clearCart,
     syncWithCatalog,
   } = useCart();
-
-  const { role } = useAuth();
-  // Pelayan membuat pesanan dari meja dan tidak pernah memproses pembayaran.
-  const isWaiter = role === 'waiter';
-  const effectiveOrderType = isWaiter ? 'dine_in' : orderType;
 
   const fetchData = useCallback(async () => {
     setLoading(true);
@@ -253,63 +243,10 @@ export default function PosPage() {
   const handleOpenCheckout = () => {
     if (cartItems.length === 0) return;
 
-    if (isWaiter) {
-      if (!selectedTable) {
-        showToast('Pilih meja terlebih dahulu sebelum mengirim pesanan.', 'warning');
-        return;
-      }
-      setSendOrderError('');
-      setIsSendOrderOpen(true);
-      return;
-    }
-
     setPaymentMethod('cash');
     setAmountPaid(String(totalAmount));
     setCheckoutError('');
     setIsCheckoutOpen(true);
-  };
-
-  const handleSendOrder = async () => {
-    if (processing) return;
-
-    if (!selectedTable) {
-      setSendOrderError('Pilih meja terlebih dahulu sebelum mengirim pesanan.');
-      return;
-    }
-
-    // Tanpa field payment: pelayan tidak boleh memproses pembayaran.
-    const payload = {
-      order_type: 'dine_in',
-      table_id: selectedTable.id,
-      customer_name: customerName || 'Tamu Meja',
-      items: cartItems.map((item) => ({
-        menu_id: item.id,
-        quantity: item.quantity,
-        notes: item.notes || null,
-      })),
-    };
-
-    setProcessing(true);
-    setSendOrderError('');
-
-    try {
-      const res = await api.post('/v1/orders', payload);
-      if (res.data?.success) {
-        setCompletedOrder(res.data.data);
-        setIsSendOrderOpen(false);
-        setIsReceiptOpen(true);
-        clearCart();
-        fetchData();
-      }
-    } catch (err) {
-      setSendOrderError(
-        err.response?.data?.message ||
-          'Server tidak dapat dihubungi. Pesanan belum terkirim, silakan coba lagi.'
-      );
-      if (err.response) fetchData();
-    } finally {
-      setProcessing(false);
-    }
   };
 
   const handleProcessPayment = async () => {
@@ -380,20 +317,9 @@ export default function PosPage() {
                   />
                   <span>Katalog Menu</span>
                 </h2>
-                {isWaiter && (
-                  <span
-                    className="inline-flex items-center gap-1 rounded-full border border-emerald-200 bg-emerald-50 px-2 py-0.5 text-[10px] font-bold text-emerald-700"
-                    title="Pesanan langsung dikirim ke dapur tanpa pembayaran"
-                  >
-                    <Send className="h-3 w-3" />
-                    Mode Pelayan
-                  </span>
-                )}
               </div>
               <p className="mt-0.5 text-xs text-slate-400">
-                {isWaiter
-                  ? 'Pilih menu, tentukan meja, lalu kirim pesanan ke dapur.'
-                  : `${filteredMenus.length} menu ditampilkan` +
+                {`${filteredMenus.length} menu ditampilkan` +
                   (searchQuery.trim() ? ` untuk “${searchQuery.trim()}”` : '')}
               </p>
             </div>
@@ -532,7 +458,7 @@ export default function PosPage() {
           subtotal={subtotal}
           taxAmount={taxAmount}
           totalAmount={totalAmount}
-          orderType={effectiveOrderType}
+          orderType={orderType}
           setOrderType={setOrderType}
           selectedTable={selectedTable}
           setSelectedTable={setSelectedTable}
@@ -547,7 +473,6 @@ export default function PosPage() {
           isExpanded={isCartExpanded}
           onToggleExpand={() => setIsCartExpanded((previous) => !previous)}
           showExpandToggle
-          isWaiter={isWaiter}
         />
       </aside>
 
@@ -599,7 +524,7 @@ export default function PosPage() {
               subtotal={subtotal}
               taxAmount={taxAmount}
               totalAmount={totalAmount}
-              orderType={effectiveOrderType}
+              orderType={orderType}
               setOrderType={setOrderType}
               selectedTable={selectedTable}
               setSelectedTable={setSelectedTable}
@@ -615,7 +540,6 @@ export default function PosPage() {
                 handleOpenCheckout();
               }}
               onClose={() => setIsMobileCartOpen(false)}
-              isWaiter={isWaiter}
             />
           </div>
         </>
@@ -645,41 +569,15 @@ export default function PosPage() {
         errorMessage={checkoutError}
       />
 
-      <SendOrderDialog
-        open={isSendOrderOpen}
-        onClose={() => {
-          if (!processing) {
-            setIsSendOrderOpen(false);
-            setSendOrderError('');
-          }
-        }}
-        items={cartItems}
-        subtotal={subtotal}
-        taxAmount={taxAmount}
-        totalAmount={totalAmount}
-        selectedTable={selectedTable}
-        customerName={customerName}
-        onConfirm={handleSendOrder}
-        processing={processing}
-        errorMessage={sendOrderError}
-      />
-
       {/* Modal Preview Struk Pembayaran */}
       {isReceiptOpen && completedOrder && (
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-slate-950/70 p-4 backdrop-blur-sm">
           <div
             role="dialog"
             aria-modal="true"
-            aria-label={isWaiter ? 'Konfirmasi pesanan terkirim' : 'Struk pembayaran'}
+            aria-label="Struk pembayaran"
             className="max-h-[92vh] w-full max-w-sm overflow-y-auto rounded-2xl border border-slate-200 bg-white p-6 font-mono text-xs shadow-2xl"
           >
-            {isWaiter && (
-              <div className="mb-4 flex items-center justify-center gap-1.5 rounded-xl border border-emerald-200 bg-emerald-50 px-3 py-2 font-sans text-[11px] font-bold text-emerald-700">
-                <CheckCircle2 className="h-4 w-4" />
-                Pesanan Terkirim ke Dapur
-              </div>
-            )}
-
             <div className="border-b border-dashed border-slate-300 pb-4 text-center">
               <h3 className="text-base font-bold text-slate-900">AROMA KOPI &amp; CAFE</h3>
               <p className="text-[10px] text-slate-500">Jl. Grafika No. 1, Yogyakarta</p>
@@ -757,25 +655,20 @@ export default function PosPage() {
             </div>
 
             <div className="mt-5 flex gap-2 font-sans">
-              {!isWaiter && (
-                <button
-                  type="button"
-                  onClick={() => window.print()}
-                  className="flex flex-1 items-center justify-center gap-1.5 rounded-xl bg-slate-900 py-2.5 text-xs font-bold text-white hover:bg-slate-800"
-                >
-                  <Printer className="h-3.5 w-3.5" />
-                  <span>Cetak Struk</span>
-                </button>
-              )}
+              <button
+                type="button"
+                onClick={() => window.print()}
+                className="flex flex-1 items-center justify-center gap-1.5 rounded-xl bg-slate-900 py-2.5 text-xs font-bold text-white hover:bg-slate-800"
+              >
+                <Printer className="h-3.5 w-3.5" />
+                <span>Cetak Struk</span>
+              </button>
               <button
                 type="button"
                 onClick={() => setIsReceiptOpen(false)}
-                className={`rounded-xl px-4 py-2.5 text-xs font-bold ${isWaiter
-                  ? 'flex-1 bg-slate-900 text-white hover:bg-slate-800'
-                  : 'border border-slate-200 text-slate-700 hover:bg-slate-50'
-                  }`}
+                className="rounded-xl border border-slate-200 px-4 py-2.5 text-xs font-bold text-slate-700 hover:bg-slate-50"
               >
-                {isWaiter ? 'Buat Pesanan Baru' : 'Tutup'}
+                Tutup
               </button>
             </div>
           </div>

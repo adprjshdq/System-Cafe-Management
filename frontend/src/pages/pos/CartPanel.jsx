@@ -10,7 +10,6 @@ import {
   UtensilsCrossed,
   Package,
   ReceiptText,
-  Send,
 } from 'lucide-react';
 import MenuThumbnail from '../../components/MenuThumbnail';
 import { formatCurrency } from '../../utils/formatters';
@@ -37,7 +36,6 @@ export default function CartPanel({
   onToggleExpand,
   showExpandToggle = false,
   onClose,
-  isWaiter = false,
 }) {
   const itemCount = cartItems.reduce((total, item) => total + item.quantity, 0);
 
@@ -55,16 +53,10 @@ export default function CartPanel({
           </span>
           <div className="min-w-0">
             <h3 className="truncate text-base font-bold text-slate-900">
-              {isWaiter ? 'Pesanan Meja' : 'Keranjang Pesanan'}
+              Keranjang Pesanan
             </h3>
             <p className="text-[11px] text-slate-400">
-              {isWaiter
-                ? itemCount > 0
-                  ? `${itemCount} item · kirim ke dapur`
-                  : 'Pilih menu lalu tentukan meja'
-                : itemCount > 0
-                  ? `${itemCount} item dipilih`
-                  : 'Belum ada item'}
+              {itemCount > 0 ? `${itemCount} item dipilih` : 'Belum ada item'}
             </p>
           </div>
         </div>
@@ -109,42 +101,35 @@ export default function CartPanel({
       {/* Scrollable content: order settings + items */}
       <div className="min-h-0 flex-1 overflow-y-auto py-3">
         <div className="space-y-2.5 border-b border-slate-100 pb-3">
-          {isWaiter ? (
-            <div className="flex items-center gap-2 rounded-xl border border-brand-200 bg-brand-50 px-3 py-2 text-[11px] font-bold text-brand-800">
-              <UtensilsCrossed className="h-4 w-4 shrink-0" />
-              Pesanan Dine-In · wajib pilih meja
-            </div>
-          ) : (
-            <div className="grid grid-cols-2 gap-2">
-              <button
-                type="button"
-                onClick={() => setOrderType('dine_in')}
-                aria-pressed={orderType === 'dine_in'}
-                className={`flex items-center justify-center gap-1.5 rounded-xl py-2 text-xs font-bold transition-all ${orderType === 'dine_in'
-                    ? 'bg-brand-700 text-white shadow-xs'
-                    : 'bg-slate-100 text-slate-600 hover:bg-slate-200'
-                  }`}
-              >
-                <UtensilsCrossed className="h-3.5 w-3.5" />
-                Dine-In
-              </button>
-              <button
-                type="button"
-                onClick={() => {
-                  setOrderType('takeaway');
-                  setSelectedTable(null);
-                }}
-                aria-pressed={orderType === 'takeaway'}
-                className={`flex items-center justify-center gap-1.5 rounded-xl py-2 text-xs font-bold transition-all ${orderType === 'takeaway'
-                    ? 'bg-brand-700 text-white shadow-xs'
-                    : 'bg-slate-100 text-slate-600 hover:bg-slate-200'
-                  }`}
-              >
-                <Package className="h-3.5 w-3.5" />
-                Takeaway
-              </button>
-            </div>
-          )}
+          <div className="grid grid-cols-2 gap-2">
+            <button
+              type="button"
+              onClick={() => setOrderType('dine_in')}
+              aria-pressed={orderType === 'dine_in'}
+              className={`flex items-center justify-center gap-1.5 rounded-xl py-2 text-xs font-bold transition-all ${orderType === 'dine_in'
+                  ? 'bg-brand-700 text-white shadow-xs'
+                  : 'bg-slate-100 text-slate-600 hover:bg-slate-200'
+                }`}
+            >
+              <UtensilsCrossed className="h-3.5 w-3.5" />
+              Dine-In
+            </button>
+            <button
+              type="button"
+              onClick={() => {
+                setOrderType('takeaway');
+                setSelectedTable(null);
+              }}
+              aria-pressed={orderType === 'takeaway'}
+              className={`flex items-center justify-center gap-1.5 rounded-xl py-2 text-xs font-bold transition-all ${orderType === 'takeaway'
+                  ? 'bg-brand-700 text-white shadow-xs'
+                  : 'bg-slate-100 text-slate-600 hover:bg-slate-200'
+                }`}
+            >
+              <Package className="h-3.5 w-3.5" />
+              Takeaway
+            </button>
+          </div>
 
           <div className="space-y-2">
             <input
@@ -156,7 +141,7 @@ export default function CartPanel({
               className="w-full rounded-xl border border-slate-200 bg-slate-50 px-3 py-2 text-xs transition-colors focus:border-brand-600 focus:bg-white focus:outline-none"
             />
 
-            {(isWaiter || orderType === 'dine_in') && (
+            {orderType === 'dine_in' && (
               <select
                 value={selectedTable?.id || ''}
                 onChange={(event) => {
@@ -164,34 +149,20 @@ export default function CartPanel({
                   setSelectedTable(table || null);
                 }}
                 aria-label="Pilih meja"
-                className={`w-full rounded-xl border bg-slate-50 px-3 py-2 text-xs font-semibold transition-colors focus:bg-white focus:outline-none ${isWaiter && !selectedTable
-                    ? 'border-brand-300 focus:border-brand-600'
-                    : 'border-slate-200 focus:border-brand-600'
-                  }`}
+                className="w-full rounded-xl border border-slate-200 bg-slate-50 px-3 py-2 text-xs font-semibold transition-colors focus:border-brand-600 focus:bg-white focus:outline-none"
               >
-                <option value="">{isWaiter ? 'Pilih meja (wajib)' : 'Pilih meja (opsional)'}</option>
+                <option value="">Pilih meja (opsional)</option>
                 {tables.map((table) => (
                   <option
                     key={table.id}
                     value={table.id}
-                    disabled={!isWaiter && table.status === 'occupied'}
+                    disabled={table.status === 'occupied'}
                   >
                     {table.table_number}
-                    {table.status === 'occupied'
-                      ? isWaiter
-                        ? ' (Terisi · pesanan tambahan)'
-                        : ' (Terisi)'
-                      : ''}
+                    {table.status === 'occupied' ? ' (Terisi)' : ''}
                   </option>
                 ))}
               </select>
-            )}
-
-            {isWaiter && !selectedTable && (
-              <p className="flex items-start gap-1 px-1 text-[10px] font-semibold text-brand-700">
-                <UtensilsCrossed className="mt-0.5 h-3 w-3 shrink-0" />
-                Pilih meja dulu agar pesanan bisa dikirim ke dapur.
-              </p>
             )}
           </div>
         </div>
@@ -329,24 +300,16 @@ export default function CartPanel({
           type="button"
           onClick={onCheckout}
           disabled={cartItems.length === 0}
-          className={`mt-3 flex w-full items-center justify-center gap-2 rounded-xl py-3 text-sm font-bold shadow-md transition-all active:scale-[0.99] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-600 focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-40 ${isWaiter
-              ? 'bg-emerald-600 text-white shadow-emerald-600/20 hover:bg-emerald-500'
-              : 'bg-brand-700 text-white shadow-brand-900/20 hover:bg-brand-600'
-            }`}
+          className="mt-3 flex w-full items-center justify-center gap-2 rounded-xl bg-brand-700 py-3 text-sm font-bold text-white shadow-md shadow-brand-900/20 transition-all hover:bg-brand-600 active:scale-[0.99] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-600 focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-40"
         >
-          {isWaiter ? <Send className="h-4 w-4" /> : <ReceiptText className="h-4 w-4" />}
-          {isWaiter ? 'Kirim Pesanan' : 'Bayar Sekarang'}
+          <ReceiptText className="h-4 w-4" />
+          Bayar Sekarang
           {cartItems.length > 0 && (
             <span className="rounded-lg bg-white/20 px-2 py-0.5 text-xs font-extrabold">
               {formatCurrency(totalAmount)}
             </span>
           )}
         </button>
-        {isWaiter && (
-          <p className="mt-2 text-center text-[10px] font-semibold text-slate-400">
-            Tanpa pembayaran · pelanggan membayar di kasir
-          </p>
-        )}
       </div>
     </div>
   );

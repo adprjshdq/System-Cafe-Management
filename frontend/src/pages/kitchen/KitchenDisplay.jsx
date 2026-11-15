@@ -41,7 +41,7 @@ const STATUS_META = {
   },
   ready: {
     title: 'Siap Disajikan',
-    hint: 'Menunggu diambil pelayan',
+    hint: 'Menunggu disajikan',
     header: 'bg-emerald-600',
     headerText: 'text-white',
     count: 'bg-white/20 text-white',

@@ -42,21 +42,10 @@ class OrderController extends Controller
 
     public function store(Request $request): JsonResponse
     {
-        $user = $request->user();
-        $isWaiter = $user?->role === 'waiter';
-
-        // Pelayan hanya membuat pesanan dari meja dan tidak boleh memproses pembayaran.
-        if ($isWaiter && $request->filled('payment')) {
-            return response()->json([
-                'success' => false,
-                'message' => 'Pelayan tidak dapat memproses pembayaran. Pesanan akan dibayar di kasir.',
-            ], 403);
-        }
-
         $validated = $request->validate([
-            'table_id' => $isWaiter ? 'required|exists:tables,id' : 'nullable|exists:tables,id',
+            'table_id' => 'nullable|exists:tables,id',
             'customer_name' => 'nullable|string|max:100',
-            'order_type' => $isWaiter ? 'required|in:dine_in' : 'required|in:dine_in,takeaway',
+            'order_type' => 'required|in:dine_in,takeaway',
             'notes' => 'nullable|string',
             'items' => 'required|array|min:1',
             'items.*.menu_id' => 'required|exists:menus,id',
@@ -66,10 +55,7 @@ class OrderController extends Controller
             'payment' => 'nullable|array',
             'payment.method' => 'required_with:payment|in:cash,qris,transfer',
             'payment.amount_paid' => 'required_with:payment|numeric|min:0',
-        ], $isWaiter ? [
-            'table_id.required' => 'Pelayan harus memilih meja untuk pesanan.',
-            'order_type.in' => 'Pelayan hanya dapat membuat pesanan dine-in dari meja.',
-        ] : []);
+        ]);
 
         return DB::transaction(function () use ($validated, $request) {
             $datePrefix = date('Ymd');

@@ -69,7 +69,7 @@ class RoleAuthorizationTest extends TestCase
             ->getJson('/api/v1/dashboard/stats')
             ->assertOk();
 
-        foreach (['cashier', 'kitchen', 'waiter'] as $role) {
+        foreach (['cashier', 'kitchen'] as $role) {
             $this->actingAs($this->userWithRole($role), 'sanctum')
                 ->getJson('/api/v1/dashboard/stats')
                 ->assertForbidden();
@@ -82,14 +82,27 @@ class RoleAuthorizationTest extends TestCase
             ->getJson('/api/v1/users')
             ->assertOk();
 
-        foreach (['cashier', 'kitchen', 'waiter'] as $role) {
+        foreach (['cashier', 'kitchen'] as $role) {
             $this->actingAs($this->userWithRole($role), 'sanctum')
                 ->getJson('/api/v1/users')
                 ->assertForbidden();
         }
     }
 
-    public function test_admin_and_cashier_can_manage_tables_but_waiter_cannot(): void
+    public function test_user_management_rejects_waiter_role(): void
+    {
+        $this->actingAs($this->userWithRole('admin'), 'sanctum')
+            ->postJson('/api/v1/users', [
+                'name' => 'Mantan Pelayan',
+                'email' => 'mantan-pelayan@cafe.com',
+                'password' => 'password123',
+                'role' => 'waiter',
+            ])
+            ->assertUnprocessable()
+            ->assertJsonValidationErrors('role');
+    }
+
+    public function test_admin_and_cashier_can_manage_tables_but_kitchen_cannot(): void
     {
         $this->actingAs($this->userWithRole('cashier'), 'sanctum')
             ->postJson('/api/v1/tables', [
@@ -106,14 +119,12 @@ class RoleAuthorizationTest extends TestCase
             ])
             ->assertCreated();
 
-        foreach (['waiter', 'kitchen'] as $role) {
-            $this->actingAs($this->userWithRole($role), 'sanctum')
-                ->postJson('/api/v1/tables', [
-                    'table_number' => 'Meja '.$role,
-                    'capacity' => 2,
-                ])
-                ->assertForbidden();
-        }
+        $this->actingAs($this->userWithRole('kitchen'), 'sanctum')
+            ->postJson('/api/v1/tables', [
+                'table_number' => 'Meja Kitchen',
+                'capacity' => 2,
+            ])
+            ->assertForbidden();
     }
 
     public function test_only_admin_can_manage_menu_catalog(): void
@@ -122,7 +133,7 @@ class RoleAuthorizationTest extends TestCase
             ->postJson('/api/v1/categories', ['name' => 'QA Admin Category'])
             ->assertCreated();
 
-        foreach (['cashier', 'kitchen', 'waiter'] as $role) {
+        foreach (['cashier', 'kitchen'] as $role) {
             $this->actingAs($this->userWithRole($role), 'sanctum')
                 ->postJson('/api/v1/categories', ['name' => 'QA '.$role])
                 ->assertForbidden();
@@ -144,90 +155,6 @@ class RoleAuthorizationTest extends TestCase
                 'items' => [['menu_id' => $menu->id, 'quantity' => 1]],
             ])
             ->assertForbidden();
-    }
-
-    public function test_waiter_can_create_dine_in_order_but_cannot_view_order_history(): void
-    {
-        $menu = $this->makeMenu();
-        $table = CafeTable::create([
-            'table_number' => 'Meja Waiter',
-            'capacity' => 4,
-            'area' => 'indoor',
-            'status' => 'available',
-        ]);
-
-        $this->actingAs($this->userWithRole('waiter'), 'sanctum')
-            ->postJson('/api/v1/orders', [
-                'table_id' => $table->id,
-                'customer_name' => 'Tamu Waiter',
-                'order_type' => 'dine_in',
-                'items' => [['menu_id' => $menu->id, 'quantity' => 1]],
-            ])
-            ->assertCreated();
-
-        $this->assertDatabaseHas('tables', [
-            'id' => $table->id,
-            'status' => 'occupied',
-        ]);
-
-        $this->actingAs($this->userWithRole('waiter'), 'sanctum')
-            ->getJson('/api/v1/orders')
-            ->assertForbidden();
-    }
-
-    public function test_waiter_must_choose_a_table_and_use_dine_in(): void
-    {
-        $waiter = $this->userWithRole('waiter');
-        $menu = $this->makeMenu();
-        $table = CafeTable::create([
-            'table_number' => 'Meja Waiter 2',
-            'capacity' => 2,
-            'area' => 'indoor',
-            'status' => 'available',
-        ]);
-
-        $this->actingAs($waiter, 'sanctum')
-            ->postJson('/api/v1/orders', [
-                'order_type' => 'dine_in',
-                'items' => [['menu_id' => $menu->id, 'quantity' => 1]],
-            ])
-            ->assertUnprocessable()
-            ->assertJsonValidationErrors('table_id');
-
-        $this->actingAs($waiter, 'sanctum')
-            ->postJson('/api/v1/orders', [
-                'table_id' => $table->id,
-                'order_type' => 'takeaway',
-                'items' => [['menu_id' => $menu->id, 'quantity' => 1]],
-            ])
-            ->assertUnprocessable()
-            ->assertJsonValidationErrors('order_type');
-    }
-
-    public function test_waiter_cannot_attach_payment_to_order(): void
-    {
-        $menu = $this->makeMenu();
-        $table = CafeTable::create([
-            'table_number' => 'Meja Waiter 3',
-            'capacity' => 2,
-            'area' => 'indoor',
-            'status' => 'available',
-        ]);
-
-        $this->actingAs($this->userWithRole('waiter'), 'sanctum')
-            ->postJson('/api/v1/orders', [
-                'table_id' => $table->id,
-                'order_type' => 'dine_in',
-                'items' => [['menu_id' => $menu->id, 'quantity' => 1]],
-                'payment' => [
-                    'method' => 'cash',
-                    'amount_paid' => 50000,
-                ],
-            ])
-            ->assertForbidden();
-
-        $this->assertDatabaseCount('orders', 0);
-        $this->assertDatabaseCount('payments', 0);
     }
 
     public function test_cashier_can_still_create_paid_order(): void
@@ -267,23 +194,6 @@ class RoleAuthorizationTest extends TestCase
             ->assertForbidden();
     }
 
-    public function test_waiter_cannot_process_payment_or_read_receipt(): void
-    {
-        $waiter = $this->userWithRole('waiter');
-        $order = $this->makeOrder();
-
-        $this->actingAs($waiter, 'sanctum')
-            ->postJson("/api/v1/orders/{$order->id}/pay", [
-                'payment_method' => 'cash',
-                'amount_paid' => 22000,
-            ])
-            ->assertForbidden();
-
-        $this->actingAs($waiter, 'sanctum')
-            ->getJson("/api/v1/orders/{$order->id}/receipt")
-            ->assertForbidden();
-    }
-
     public function test_cashier_can_process_payment(): void
     {
         $order = $this->makeOrder();
@@ -300,7 +210,7 @@ class RoleAuthorizationTest extends TestCase
     {
         $order = $this->makeOrder();
 
-        foreach (['cashier', 'kitchen', 'waiter'] as $role) {
+        foreach (['cashier', 'kitchen'] as $role) {
             $this->actingAs($this->userWithRole($role), 'sanctum')
                 ->deleteJson("/api/v1/orders/{$order->id}")
                 ->assertForbidden();

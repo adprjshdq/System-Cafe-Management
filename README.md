@@ -10,7 +10,6 @@
    - **Admin / Manager:** Akses analitik omzet, kelola menu & HPP, kelola denah meja, dan riwayat pesanan.
    - **Kasir (Cashier):** Akses antarmuka Point of Sale (POS), pemilihan meja, transaksi tunai/non-tunai, dan cetak struk kasir.
    - **Dapur / Barista (Kitchen Display System - KDS):** Layar antrean real-time (Pending ➔ Cooking ➔ Ready).
-   - **Pelayan (Waiter):** Cek ketersediaan meja kosong dan input pesanan walk-in.
 
 2. **Point of Sale (POS) Kasir Interaktif:**
    - Filter menu instan berdasarkan kategori & search bar.
@@ -84,7 +83,6 @@ Semua akun menggunakan kata sandi default: `password123`
 | **Admin / Owner** | `admin@cafe.com` | Seluruh Modul & Dashboard |
 | **Kasir (Cashier)** | `kasir@cafe.com` | POS Kasir, Meja & Riwayat |
 | **Dapur (Kitchen)** | `dapur@cafe.com` | Kitchen Display System (KDS) |
-| **Pelayan (Waiter)** | `pelayan@cafe.com` | POS Kasir & Ketersediaan Meja |
 
 *(Tersedia tombol preset 1-klik di halaman login untuk kemudahan demo sidang dosen atau review portofolio).*
 

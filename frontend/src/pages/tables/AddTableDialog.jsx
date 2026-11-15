@@ -150,7 +150,7 @@ export default function AddTableDialog({ onClose, onSave }) {
                   />
                 </div>
                 <p className="mt-1.5 text-[10px] text-slate-400">
-                  Nama meja harus unik dan mudah dikenali pelayan.
+                  Nama meja harus unik dan mudah dikenali staf.
                 </p>
               </div>
 

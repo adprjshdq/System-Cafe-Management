@@ -5,7 +5,6 @@ import {
   ShieldCheck,
   ShoppingBag,
   ChefHat,
-  Utensils,
   Search,
   Edit2,
   Trash2,
@@ -45,13 +44,6 @@ const roleDetails = {
     avatarBg: 'bg-amber-600 text-white',
     icon: ChefHat,
     description: 'Akses ke Kitchen Display System (KDS) untuk memantau & memproses pesanan',
-  },
-  waiter: {
-    label: 'Pelayan / Waiter',
-    badge: 'bg-emerald-100 text-emerald-800 border-emerald-200',
-    avatarBg: 'bg-emerald-600 text-white',
-    icon: Utensils,
-    description: 'Akses ke Kasir / POS untuk input pesanan langsung dari meja pelanggan',
   },
 };
 
@@ -259,7 +251,6 @@ export default function UserManagement() {
       admin: users.filter((u) => u.role === 'admin').length,
       cashier: users.filter((u) => u.role === 'cashier').length,
       kitchen: users.filter((u) => u.role === 'kitchen').length,
-      waiter: users.filter((u) => u.role === 'waiter').length,
     };
   }, [users]);
 
@@ -296,7 +287,7 @@ export default function UserManagement() {
                 <span>Manajemen Pengguna & Hak Akses</span>
               </h2>
               <p className="text-xs sm:text-sm text-slate-500">
-                Kelola akun staf cafe, hak akses role (Admin, Kasir, Dapur, Waiter), dan status keaktifan.
+                Kelola akun staf cafe, hak akses role (Admin, Kasir, Dapur), dan status keaktifan.
               </p>
             </div>
           </div>
@@ -320,7 +311,7 @@ export default function UserManagement() {
       )}
 
       {/* Stat Cards */}
-      <div className="grid grid-cols-2 md:grid-cols-5 gap-3.5">
+      <div className="grid grid-cols-2 md:grid-cols-4 gap-3.5">
         <div className="bg-white p-4 rounded-xl border border-slate-200 shadow-sm">
           <div className="flex items-center justify-between">
             <span className="text-xs font-medium text-slate-500">Total Staf</span>
@@ -380,21 +371,6 @@ export default function UserManagement() {
           <div className="text-2xl font-bold text-amber-900 mt-2">{stats.kitchen}</div>
           <span className="text-[11px] text-amber-600 font-medium">Display KDS</span>
         </div>
-
-        <div className="bg-white p-4 rounded-xl border border-slate-200 shadow-sm col-span-2 md:col-span-1">
-          <div className="flex items-center justify-between">
-            <span className="text-xs font-medium text-slate-500">Waiter</span>
-            <div className="w-8 h-8 rounded-lg flex items-center justify-center">
-              <img
-                src="/waiters.png"
-                alt="Waiter"
-                className="w-6 h-6 object-contain"
-              />
-            </div>
-          </div>
-          <div className="text-2xl font-bold text-emerald-900 mt-2">{stats.waiter}</div>
-          <span className="text-[11px] text-emerald-600 font-medium">Input Meja</span>
-        </div>
       </div>
 
       {/* Filter & Search Bar */}
@@ -446,7 +422,6 @@ export default function UserManagement() {
             { id: 'admin', label: 'Admin' },
             { id: 'cashier', label: 'Kasir' },
             { id: 'kitchen', label: 'Dapur' },
-            { id: 'waiter', label: 'Waiter' },
           ].map((r) => (
             <button
               key={r.id}
@@ -720,7 +695,6 @@ export default function UserManagement() {
                     { id: 'admin', label: 'Admin / Manager', icon: ShieldCheck, color: 'text-purple-600' },
                     { id: 'cashier', label: 'Kasir', icon: ShoppingBag, color: 'text-blue-600' },
                     { id: 'kitchen', label: 'Dapur & Barista', icon: ChefHat, color: 'text-amber-600' },
-                    { id: 'waiter', label: 'Pelayan / Waiter', icon: Utensils, color: 'text-emerald-600' },
                   ].map((r) => {
                     const RIcon = r.icon;
                     const isSelected = formData.role === r.id;

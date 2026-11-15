@@ -39,13 +39,6 @@ class DatabaseSeeder extends Seeder
                 'role' => 'kitchen',
                 'is_active' => true,
             ],
-            [
-                'name' => 'Siti Waiter',
-                'email' => 'pelayan@cafe.com',
-                'password' => Hash::make('password123'),
-                'role' => 'waiter',
-                'is_active' => true,
-            ],
         ];
 
         foreach ($users as $user) {

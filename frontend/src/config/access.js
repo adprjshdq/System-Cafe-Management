@@ -2,7 +2,7 @@
 // Dipakai oleh route guard di App.jsx dan filter menu di Sidebar.jsx.
 export const ROUTE_ACCESS = {
   '/': ['admin'],
-  '/pos': ['admin', 'cashier', 'waiter'],
+  '/pos': ['admin', 'cashier'],
   '/kitchen': ['admin', 'kitchen'],
   '/menus': ['admin'],
   '/tables': ['admin', 'cashier'],
@@ -15,7 +15,6 @@ export const ROLE_HOME = {
   admin: '/',
   cashier: '/pos',
   kitchen: '/kitchen',
-  waiter: '/pos',
 };
 
 export function canAccessPath(role, path) {

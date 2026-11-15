@@ -25,7 +25,7 @@ export default function Sidebar({ open = false, onClose }) {
 
   const navItems = [
     { label: 'Dashboard', path: '/', icon: LayoutDashboard },
-    { label: user?.role === 'waiter' ? 'Pesanan Meja' : 'Kasir / POS', path: '/pos', icon: ShoppingBag },
+    { label: 'Kasir / POS', path: '/pos', icon: ShoppingBag },
     { label: 'Display Dapur', path: '/kitchen', icon: ChefHat },
     { label: 'Katalog Menu', path: '/menus', icon: UtensilsCrossed },
     { label: 'Kelola Meja', path: '/tables', icon: Grid },
