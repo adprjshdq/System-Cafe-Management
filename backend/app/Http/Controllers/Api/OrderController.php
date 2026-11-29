@@ -88,7 +88,7 @@ class OrderController extends Controller
                     'quantity' => $item['quantity'],
                     'unit_price' => $menu->price,
                     'subtotal' => $itemSubtotal,
-                    'notes' => $item['notes'] ?? null,
+                    'notes' => isset($item['notes']) ? strip_tags($item['notes']) : null,
                     'item_status' => 'pending',
                 ];
 
@@ -105,14 +105,14 @@ class OrderController extends Controller
                 'order_number' => $orderNumber,
                 'user_id' => $request->user()?->id,
                 'table_id' => $validated['table_id'] ?? null,
-                'customer_name' => ($validated['customer_name'] ?? null) ?: 'Pelanggan Walk-In',
+                'customer_name' => strip_tags(($validated['customer_name'] ?? null) ?: 'Pelanggan Walk-In'),
                 'order_type' => $validated['order_type'],
                 'status' => 'pending',
                 'subtotal' => $subtotal,
                 'tax_amount' => $taxAmount,
                 'discount_amount' => $discountAmount,
                 'total_amount' => $totalAmount,
-                'notes' => $validated['notes'] ?? null,
+                'notes' => isset($validated['notes']) ? strip_tags($validated['notes']) : null,
             ]);
 
             foreach ($itemsData as $itemData) {

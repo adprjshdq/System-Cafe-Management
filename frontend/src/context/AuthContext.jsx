@@ -1,4 +1,4 @@
-import React, { createContext, useContext, useState } from 'react';
+import React, { createContext, useContext, useEffect, useState } from 'react';
 import api from '../services/api';
 
 const AuthContext = createContext(null);
@@ -15,6 +15,34 @@ export const AuthProvider = ({ children }) => {
   });
   const [token, setToken] = useState(() => localStorage.getItem('cafe_token'));
   const [loading, setLoading] = useState(false);
+
+  // Verifikasi keaslian dan status sesi dengan backend saat token ada
+  useEffect(() => {
+    if (!token) return undefined;
+
+    let isMounted = true;
+    api
+      .get('/v1/auth/me')
+      .then((res) => {
+        if (isMounted && res.data?.success && res.data.data?.user) {
+          const freshUser = res.data.data.user;
+          setUser(freshUser);
+          localStorage.setItem('cafe_user', JSON.stringify(freshUser));
+        }
+      })
+      .catch((err) => {
+        if (isMounted && err.response && (err.response.status === 401 || err.response.status === 403)) {
+          setUser(null);
+          setToken(null);
+          localStorage.removeItem('cafe_user');
+          localStorage.removeItem('cafe_token');
+        }
+      });
+
+    return () => {
+      isMounted = false;
+    };
+  }, [token]);
 
   const login = async (email, password) => {
     setLoading(true);

@@ -23,6 +23,13 @@ class Menu extends Model
         'stock',
     ];
 
+    /**
+     * Sembunyikan atribut sensitif harga modal (HPP) dari serialisasi JSON API.
+     */
+    protected $hidden = [
+        'cost_price',
+    ];
+
     protected $casts = [
         'price' => 'decimal:2',
         'cost_price' => 'decimal:2',

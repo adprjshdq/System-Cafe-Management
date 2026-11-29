@@ -20,13 +20,13 @@ Route::get('/ping', function () {
 });
 
 Route::prefix('v1')->group(function () {
-    // Auth Public
-    Route::post('/auth/login', [AuthController::class, 'login']);
+    // Auth Public — Dilindungi Rate Limiting untuk mencegah Brute-Force (VULN-03)
+    Route::post('/auth/login', [AuthController::class, 'login'])
+        ->middleware('throttle:5,1');
 
-    // Public / Fallback Read for POS
+    // Public Read Catalog untuk Tamu / Menu Display
     Route::get('/menus', [MenuController::class, 'index']);
     Route::get('/categories', [CategoryController::class, 'index']);
-    Route::get('/tables', [TableController::class, 'index']);
 
     // Protected Routes (Sanctum)
     Route::middleware('auth:sanctum')->group(function () {
@@ -46,18 +46,25 @@ Route::prefix('v1')->group(function () {
 
             Route::post('/menus', [MenuController::class, 'store']);
             Route::get('/menus/{menu}', [MenuController::class, 'show']);
-            Route::post('/menus/{menu}', [MenuController::class, 'update']); // Post dengan form-data untuk file upload
+            Route::post('/menus/{menu}', [MenuController::class, 'update']);
             Route::patch('/menus/{menu}/toggle-availability', [MenuController::class, 'toggleAvailability']);
             Route::delete('/menus/{menu}', [MenuController::class, 'destroy']);
         });
 
-        // Master Data Meja — admin & kasir
+        // Data Meja Kafe — Memerlukan autentikasi kasir/dapur/admin (VULN-01)
+        Route::get('/tables', [TableController::class, 'index'])
+            ->middleware('role:cashier,kitchen');
+
+        // Kelola Meja — Kasir & Admin dapat membuat, mengubah data, dan mengubah status meja
         Route::middleware('role:cashier')->group(function () {
             Route::post('/tables', [TableController::class, 'store']);
             Route::put('/tables/{table}', [TableController::class, 'update']);
             Route::patch('/tables/{table}/status', [TableController::class, 'updateStatus']);
-            Route::delete('/tables/{table}', [TableController::class, 'destroy']);
         });
+
+        // Hapus Meja — Hanya Admin (VULN-09)
+        Route::delete('/tables/{table}', [TableController::class, 'destroy'])
+            ->middleware('role:admin');
 
         // Transaksi & Pesanan
         // Lihat riwayat: kasir & dapur (KDS membutuhkan daftar pesanan).

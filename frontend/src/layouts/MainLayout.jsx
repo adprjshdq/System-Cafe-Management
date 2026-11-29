@@ -24,7 +24,7 @@ export default function MainLayout() {
       case '/users':
         return 'Kelola Pengguna';
       default:
-        return 'Coffee crush';
+        return 'Aroma Cafe';
     }
   };
 

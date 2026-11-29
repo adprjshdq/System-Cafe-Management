@@ -49,9 +49,18 @@ class MenuController extends Controller
             'image_base64' => 'nullable|string',
         ]);
 
+        $validated['name'] = strip_tags($validated['name']);
+        if (isset($validated['description'])) {
+            $validated['description'] = strip_tags($validated['description']);
+        }
         $validated['slug'] = Str::slug($validated['name']) . '-' . Str::random(5);
         $validated['cost_price'] = $validated['cost_price'] ?? 0;
         $validated['is_available'] = $request->boolean('is_available', true);
+
+        $validated['name'] = strip_tags($validated['name']);
+        if (isset($validated['description'])) {
+            $validated['description'] = strip_tags($validated['description']);
+        }
 
         if ($request->filled('image_base64')) {
             $imagePath = $this->storeBase64Image((string) $validated['image_base64']);
@@ -101,6 +110,11 @@ class MenuController extends Controller
             'image' => 'nullable|image|mimes:jpeg,png,jpg,webp|max:2048',
             'image_base64' => 'nullable|string',
         ]);
+
+        $validated['name'] = strip_tags($validated['name']);
+        if (isset($validated['description'])) {
+            $validated['description'] = strip_tags($validated['description']);
+        }
 
         if ($request->filled('image_base64')) {
             $imagePath = $this->storeBase64Image((string) $validated['image_base64']);

@@ -9,17 +9,26 @@ use Symfony\Component\HttpFoundation\Response;
 class EnsureUserHasRole
 {
     /**
-     * Batasi akses endpoint berdasarkan role staf.
+     * Batasi akses endpoint berdasarkan status aktif dan role staf.
      *
-     * Admin selalu memiliki akses penuh. Role lain harus cocok dengan
-     * salah satu role yang didaftarkan pada middleware, misalnya:
-     * `->middleware('role:cashier')` atau `->middleware('role:cashier,kitchen')`.
+     * Pengguna harus aktif (is_active = true). Admin selalu memiliki akses penuh.
+     * Role lain harus cocok dengan salah satu role yang didaftarkan pada middleware.
      */
     public function handle(Request $request, Closure $next, string ...$roles): Response
     {
         $user = $request->user();
 
-        if ($user && ($user->role === 'admin' || in_array($user->role, $roles, true))) {
+        if (! $user || ! $user->is_active) {
+            // Cabut token yang sedang dipakai jika akun terdeteksi nonaktif
+            $request->user()?->currentAccessToken()?->delete();
+
+            return response()->json([
+                'success' => false,
+                'message' => 'Akun Anda dinonaktifkan atau sesi tidak valid. Hubungi administrator.',
+            ], 403);
+        }
+
+        if ($user->role === 'admin' || in_array($user->role, $roles, true)) {
             return $next($request);
         }
 

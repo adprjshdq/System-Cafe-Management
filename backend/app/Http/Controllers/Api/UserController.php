@@ -99,6 +99,9 @@ class UserController extends Controller
 
         if ($request->has('is_active')) {
             $validated['is_active'] = $request->boolean('is_active');
+            if (! $validated['is_active']) {
+                $user->tokens()->delete();
+            }
         }
 
         $user->update($validated);
@@ -117,6 +120,10 @@ class UserController extends Controller
     {
         $user->is_active = ! $user->is_active;
         $user->save();
+
+        if (! $user->is_active) {
+            $user->tokens()->delete();
+        }
 
         return response()->json([
             'success' => true,

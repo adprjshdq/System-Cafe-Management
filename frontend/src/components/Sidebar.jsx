@@ -80,12 +80,16 @@ export default function Sidebar({ open = false, onClose }) {
         {/* Brand Header */}
         <div className="flex items-center justify-between gap-2 p-5 lg:p-6">
           <div className="flex items-center space-x-3">
-            <div className="flex h-8 w-8 items-center justify-center rounded-full bg-[#EAD5C3] text-[#5D3825] shadow-xs">
-              <Coffee className="w-4 h-4 fill-current" />
+            <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-white shadow-xs ring-1 ring-[#EFE5D8]">
+              <img
+                src="/aroma_cafe.png"
+                alt="Logo Aroma Cafe"
+                className="h-8 w-8 object-contain"
+              />
             </div>
             <div>
-              <h1 className="font-bold text-base tracking-tight text-[#3A2216]">Coffee crush</h1>
-              <p className="text-[10px] text-[#9A8477]">Aroma Cafe System</p>
+              <h1 className="font-bold text-base tracking-tight text-[#3A2216]">Aroma Cafe</h1>
+              <p className="text-[10px] text-[#9A8477]">Management System</p>
             </div>
           </div>
 
