@@ -350,7 +350,7 @@ export default function TableManagement() {
             type="button"
             onClick={handleRefresh}
             disabled={refreshing}
-            className="inline-flex items-center gap-1.5 rounded-xl border border-slate-200 bg-white px-3 py-2.5 text-xs font-bold text-slate-600 transition-colors hover:bg-slate-50 disabled:cursor-wait disabled:opacity-60"
+            className="inline-flex items-center gap-1.5 rounded-2xl border border-[#EFE5D8] bg-white px-3.5 py-2.5 text-xs font-bold text-[#7A6354] transition-colors hover:bg-[#FAF5EE] disabled:cursor-wait disabled:opacity-60"
           >
             <RefreshCw className={`h-3.5 w-3.5 ${refreshing ? 'animate-spin' : ''}`} />
             Segarkan
@@ -358,7 +358,7 @@ export default function TableManagement() {
           <button
             type="button"
             onClick={() => setAddOpen(true)}
-            className="inline-flex items-center gap-2 rounded-xl bg-[#77422D] px-4 py-2.5 text-xs font-extrabold text-white shadow-sm transition-colors hover:bg-[#653724] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#77422D] focus-visible:ring-offset-2"
+            className="inline-flex items-center gap-2 rounded-2xl bg-[#5D3825] px-4 py-2.5 text-xs font-extrabold text-white shadow-sm transition-colors hover:bg-[#4A2C1C] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#5D3825] focus-visible:ring-offset-2"
           >
             <Plus className="h-4 w-4" />
             Tambah Meja
@@ -415,7 +415,7 @@ export default function TableManagement() {
           {/* Legend */}
           <section
             aria-label="Keterangan status meja"
-            className="rounded-2xl border border-slate-200 bg-white p-3 shadow-xs"
+            className="rounded-3xl border border-[#F0E6DA] bg-white p-3.5 shadow-xs"
           >
             <div className="flex flex-wrap items-center gap-x-4 gap-y-2">
               <span className="text-[10px] font-bold uppercase tracking-wider text-slate-400">
@@ -456,7 +456,7 @@ export default function TableManagement() {
         {/* Panel detail desktop */}
         <aside className="hidden xl:sticky xl:top-6 xl:block">
           {detailPanel || (
-            <div className="rounded-2xl border border-dashed border-slate-300 bg-white p-6 text-center shadow-xs">
+            <div className="rounded-3xl border border-dashed border-[#DFCBB8] bg-white p-6 text-center shadow-xs">
               <span className="mx-auto flex h-12 w-12 items-center justify-center overflow-hidden rounded-2xl">
                 <img
                   src="/denah_meja.png"
@@ -464,8 +464,8 @@ export default function TableManagement() {
                   className="h-full w-full object-cover"
                 />
               </span>
-              <p className="mt-2 text-sm font-bold text-slate-800">Pilih meja pada denah</p>
-              <p className="mt-1 text-xs leading-relaxed text-slate-500">
+              <p className="mt-2 text-sm font-bold text-[#2B1D16]">Pilih meja pada denah</p>
+              <p className="mt-1 text-xs leading-relaxed text-[#9A8477]">
                 Klik salah satu meja untuk melihat status, durasi pemakaian, dan detail
                 pesanan aktif.
               </p>

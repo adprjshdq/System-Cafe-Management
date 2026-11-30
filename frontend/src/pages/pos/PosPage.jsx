@@ -304,12 +304,12 @@ export default function PosPage() {
   return (
     <div className="flex h-[calc(100dvh-6rem)] flex-col gap-4 lg:h-[calc(100dvh-7rem)] lg:flex-row lg:gap-6">
       {/* Kiri: Katalog Menu & Filter */}
-      <section className="flex min-h-0 min-w-0 flex-1 flex-col overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-xs">
-        <div className="shrink-0 space-y-3 border-b border-slate-100 p-4 sm:p-5">
+      <section className="flex min-h-0 min-w-0 flex-1 flex-col overflow-hidden rounded-3xl border border-[#F0E6DA] bg-white shadow-xs">
+        <div className="shrink-0 space-y-3 border-b border-[#F5EDE3] p-4 sm:p-5">
           <div className="flex items-start justify-between gap-3">
             <div>
               <div className="flex flex-wrap items-center gap-2">
-                <h2 className="flex items-center gap-2 text-xl font-bold text-slate-900">
+                <h2 className="flex items-center gap-2 text-xl font-bold text-[#2B1D16]">
                   <img
                     src="/menu.png"
                     alt="Icon Menu"
@@ -318,7 +318,7 @@ export default function PosPage() {
                   <span>Katalog Menu</span>
                 </h2>
               </div>
-              <p className="mt-0.5 text-xs text-slate-400">
+              <p className="mt-0.5 text-xs text-[#9A8477]">
                 {`${filteredMenus.length} menu ditampilkan` +
                   (searchQuery.trim() ? ` untuk “${searchQuery.trim()}”` : '')}
               </p>
@@ -373,16 +373,16 @@ export default function PosPage() {
                     type="button"
                     onClick={() => setActiveCategory(cat.id)}
                     aria-pressed={String(activeCategory) === String(cat.id)}
-                    className={`inline-flex shrink-0 items-center gap-1.5 whitespace-nowrap rounded-xl px-3.5 py-1.5 text-xs font-semibold transition-all ${String(activeCategory) === String(cat.id)
-                      ? 'bg-brand-700 text-white shadow-xs'
-                      : 'bg-slate-100 text-slate-600 hover:bg-slate-200'
+                    className={`inline-flex shrink-0 items-center gap-1.5 whitespace-nowrap rounded-2xl px-4 py-1.5 text-xs font-semibold transition-all ${String(activeCategory) === String(cat.id)
+                      ? 'bg-[#5D3825] text-white shadow-xs'
+                      : 'bg-[#FAF5EE] text-[#7A6354] hover:bg-[#F2E6D8] hover:text-[#3A2216]'
                       }`}
                   >
                     {cat.name}
                     <span
                       className={`rounded-full px-1.5 py-0.5 text-[10px] font-bold ${String(activeCategory) === String(cat.id)
                         ? 'bg-white/20 text-white'
-                        : 'bg-white text-slate-400'
+                        : 'bg-white text-[#9A8477]'
                         }`}
                     >
                       {count}
@@ -449,7 +449,7 @@ export default function PosPage() {
 
       {/* Kanan: Keranjang & Panel Transaksi (desktop) */}
       <aside
-        className={`hidden shrink-0 rounded-2xl border border-slate-200 bg-white p-4 shadow-xs transition-[width] duration-200 lg:flex lg:flex-col xl:p-5 ${isCartExpanded ? 'lg:w-[30rem] xl:w-[33rem]' : 'lg:w-[23rem] xl:w-[25rem]'
+        className={`hidden shrink-0 rounded-3xl border border-[#F0E6DA] bg-white p-4 shadow-xs transition-[width] duration-200 lg:flex lg:flex-col xl:p-5 ${isCartExpanded ? 'lg:w-[30rem] xl:w-[33rem]' : 'lg:w-[23rem] xl:w-[25rem]'
           }`}
       >
         <CartPanel

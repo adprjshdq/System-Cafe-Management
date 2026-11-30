@@ -91,7 +91,7 @@ export default function OrderHistory() {
     <div className="space-y-6">
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div>
-          <h2 className="flex items-center gap-2 text-xl font-bold text-slate-900">
+          <h2 className="flex items-center gap-2 text-xl font-bold text-[#2B1D16]">
             <img
               src="/icon_riwayat.png"
               alt="Icon Riwayat Transaksi"
@@ -99,7 +99,7 @@ export default function OrderHistory() {
             />
             <span>Riwayat Transaksi & Struk</span>
           </h2>
-          <p className="text-xs text-slate-500">Daftar rekaman pesanan, detail transaksi, dan cetak ulang struk kasir.</p>
+          <p className="text-xs text-[#9A8477]">Daftar rekaman pesanan, detail transaksi, dan cetak ulang struk kasir.</p>
         </div>
       </div>
 
@@ -129,27 +129,27 @@ export default function OrderHistory() {
       )}
 
       {/* Filter and Search */}
-      <div className="bg-white p-4 rounded-2xl border border-slate-200 flex items-center justify-between gap-4">
+      <div className="bg-white p-4 rounded-3xl border border-[#F0E6DA] flex items-center justify-between gap-4 shadow-xs">
         <div className="relative flex-1 max-w-sm">
-          <Search className="w-4 h-4 absolute left-3.5 top-2.5 text-slate-400" />
+          <Search className="w-4 h-4 absolute left-3.5 top-2.5 text-[#AC988B]" />
           <input
             type="text"
             value={search}
             onChange={(e) => setSearch(e.target.value)}
             placeholder="Cari invoice atau nama pelanggan..."
-            className="w-full bg-slate-50 border border-slate-200 rounded-xl pl-10 pr-4 py-2 text-xs focus:outline-none focus:border-amber-500"
+            className="w-full bg-[#FAF5EE]/80 border border-[#EFE5D8] rounded-2xl pl-10 pr-4 py-2 text-xs text-[#2B1D16] placeholder:text-[#AC988B] focus:outline-none focus:border-[#5D3825] focus:bg-white"
           />
         </div>
-        <div className="text-xs text-slate-500">
-          Total: <strong className="text-slate-800">{filtered.length}</strong> transaksi
+        <div className="text-xs text-[#8A7568]">
+          Total: <strong className="text-[#2B1D16]">{filtered.length}</strong> transaksi
         </div>
       </div>
 
       {/* Orders Table */}
-      <div className="bg-white rounded-2xl border border-slate-200 overflow-hidden shadow-xs">
+      <div className="bg-white rounded-3xl border border-[#F0E6DA] overflow-hidden shadow-xs">
         <div className="overflow-x-auto">
           <table className="w-full text-left text-xs">
-            <thead className="bg-slate-50 border-b border-slate-200 text-slate-500 uppercase font-semibold">
+            <thead className="bg-[#FAF5EE] border-b border-[#EFE5D8] text-[#7A6354] uppercase font-semibold">
               <tr>
                 <th className="p-4">No. Invoice</th>
                 <th className="p-4">Waktu</th>

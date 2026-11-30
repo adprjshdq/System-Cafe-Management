@@ -224,7 +224,7 @@ export default function MenuManagement() {
     <div className="space-y-5">
       <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
         <div>
-          <h2 className="flex items-center gap-2 text-xl font-bold text-slate-900">
+          <h2 className="flex items-center gap-2 text-xl font-bold text-[#2B1D16]">
             <img
               src="/menu.png"
               alt="Icon Katalog Menu"
@@ -232,14 +232,14 @@ export default function MenuManagement() {
             />
             <span>Katalog Menu</span>
           </h2>
-          <p className="text-xs text-slate-500">
+          <p className="text-xs text-[#9A8477]">
             Kelola foto, harga, stok, dan ketersediaan menu kafe.
           </p>
         </div>
         <button
           type="button"
           onClick={handleOpenAdd}
-          className="inline-flex items-center justify-center gap-2 self-start rounded-xl bg-brand-700 px-4 py-2.5 text-xs font-extrabold text-white shadow-sm transition-colors hover:bg-brand-600 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-600 focus-visible:ring-offset-2"
+          className="inline-flex items-center justify-center gap-2 self-start rounded-2xl bg-[#5D3825] px-4 py-2.5 text-xs font-extrabold text-white shadow-sm transition-colors hover:bg-[#4A2C1C] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#5D3825] focus-visible:ring-offset-2"
         >
           <Plus className="h-4 w-4" />
           <span>Tambah Menu</span>
@@ -258,18 +258,18 @@ export default function MenuManagement() {
       {/* Toolbar: pencarian, kategori, status, tampilan */}
       <section
         aria-label="Filter katalog menu"
-        className="rounded-2xl border border-slate-200 bg-white p-3 shadow-xs sm:p-4"
+        className="rounded-3xl border border-[#F0E6DA] bg-white p-3 shadow-xs sm:p-4"
       >
         <div className="flex flex-col gap-3 lg:flex-row lg:items-center lg:justify-between">
           <div className="relative flex-1 lg:max-w-md">
-            <Search className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-400" />
+            <Search className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-[#AC988B]" />
             <input
               type="search"
               value={search}
               onChange={(event) => setSearch(event.target.value)}
               placeholder="Cari nama atau deskripsi menu..."
               aria-label="Cari menu"
-              className="w-full rounded-xl border border-slate-200 bg-slate-50 py-2.5 pl-10 pr-9 text-xs text-slate-900 placeholder:text-slate-400 transition-colors focus:border-amber-500 focus:bg-white focus:outline-none focus:ring-4 focus:ring-amber-500/10 [&::-webkit-search-cancel-button]:hidden"
+              className="w-full rounded-2xl border border-[#EFE5D8] bg-[#FAF5EE]/80 py-2.5 pl-10 pr-9 text-xs text-[#2B1D16] placeholder:text-[#AC988B] transition-colors focus:border-[#5D3825] focus:bg-white focus:outline-none focus:ring-4 focus:ring-[#5D3825]/10 [&::-webkit-search-cancel-button]:hidden"
             />
             {search && (
               <button

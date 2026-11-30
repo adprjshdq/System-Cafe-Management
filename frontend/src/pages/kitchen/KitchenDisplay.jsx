@@ -293,7 +293,7 @@ export default function KitchenDisplay() {
     const elapsed = elapsedOf(order);
     const urgencyMeta = URGENCY[urgency];
 
-    const cardClass = 'border-slate-200 bg-white shadow-xs';
+    const cardClass = 'border-[#F0E6DA] bg-white shadow-xs';
     const glowClass =
       urgency === 'late'
         ? 'animate-kds-urgent ring-2 ring-rose-500/60'
@@ -301,17 +301,17 @@ export default function KitchenDisplay() {
           ? 'ring-1 ring-amber-400/50'
           : '';
     const timerColor = {
-      ontime: 'text-slate-900',
+      ontime: 'text-[#2B1D16]',
       warning: 'text-amber-600',
       late: 'text-rose-600',
     }[urgency];
-    const mutedText = 'text-slate-500';
-    const strongText = 'text-slate-900';
-    const divider = 'border-slate-100';
-    const itemBox = 'bg-slate-50';
-    const qtyBox = 'bg-amber-100 text-amber-800';
+    const mutedText = 'text-[#8A7568]';
+    const strongText = 'text-[#2B1D16]';
+    const divider = 'border-[#F5EDE3]';
+    const itemBox = 'bg-[#FAF5EE]/70';
+    const qtyBox = 'bg-[#F3E7DA] text-[#5D3825]';
     const notesBox = 'bg-rose-50 text-rose-600';
-    const typeBadge = 'bg-slate-100 text-slate-700';
+    const typeBadge = 'bg-[#FAF5EE] border border-[#EFE5D8] text-[#5D3825]';
 
     return (
       <article

@@ -74,11 +74,11 @@ export default function Sidebar({ open = false, onClose }) {
       )}
 
       <aside
-        className={`fixed inset-y-0 left-0 z-50 flex min-h-screen w-64 flex-col border-r border-[#EFE5D8] bg-[#FAF5EE] text-[#4A3528] transition-transform duration-200 ease-out lg:static lg:z-auto lg:translate-x-0 lg:transition-none ${open ? 'translate-x-0' : '-translate-x-full'
+        className={`fixed inset-y-0 left-0 z-50 flex h-dvh w-64 flex-col border-r border-[#EFE5D8] bg-[#FAF5EE] text-[#4A3528] transition-transform duration-200 ease-out lg:sticky lg:top-0 lg:z-auto lg:h-dvh lg:translate-x-0 lg:transition-none ${open ? 'translate-x-0' : '-translate-x-full'
           }`}
       >
         {/* Brand Header */}
-        <div className="flex items-center justify-between gap-2 p-5 lg:p-6">
+        <div className="flex shrink-0 items-center justify-between gap-2 p-5 lg:p-6">
           <div className="flex items-center space-x-3">
             <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-white shadow-xs ring-1 ring-[#EFE5D8]">
               <img
@@ -104,7 +104,7 @@ export default function Sidebar({ open = false, onClose }) {
         </div>
 
         {/* Navigation Sections */}
-        <nav className="flex-1 px-4 py-2 space-y-6 overflow-y-auto">
+        <nav className="min-h-0 flex-1 space-y-6 overflow-y-auto px-4 py-2">
           {/* Section: MENU */}
           <div className="space-y-1.5">
             <div className="px-3 text-[11px] font-semibold tracking-wider text-[#B5A194] uppercase">
@@ -161,7 +161,7 @@ export default function Sidebar({ open = false, onClose }) {
         </nav>
 
         {/* User Footer */}
-        <div className="p-4 border-t border-[#EFE5D8]">
+        <div className="shrink-0 border-t border-[#EFE5D8] p-4">
           <div className="flex items-center justify-between p-3 rounded-2xl bg-[#F4E9DC]/60 mb-2">
             <div className="overflow-hidden pr-2">
               <p className="text-xs font-semibold text-[#3A2216] truncate">{user?.name || 'Fan Coffee'}</p>

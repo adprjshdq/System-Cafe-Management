@@ -24,8 +24,8 @@ export default function MenuCard({ menu, categories, onEdit, onDelete, onToggle,
   const margin = getMargin(menu);
 
   return (
-    <article className="group flex flex-col overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-xs transition-all hover:-translate-y-0.5 hover:border-slate-300 hover:shadow-lg">
-      <div className="relative aspect-[4/3] overflow-hidden bg-slate-100">
+    <article className="group flex flex-col overflow-hidden rounded-3xl border border-[#F0E6DA] bg-white shadow-xs transition-all hover:-translate-y-0.5 hover:border-[#8F593E] hover:shadow-lg hover:shadow-[#5D3825]/10">
+      <div className="relative aspect-[4/3] overflow-hidden bg-[#FAF5EE]">
         <MenuThumbnail
           menu={menu}
           categories={categories}

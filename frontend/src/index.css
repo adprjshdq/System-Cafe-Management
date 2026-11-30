@@ -13,11 +13,19 @@
   --color-brand-800: #613728;
   --color-brand-900: #512f24;
   --color-brand-950: #2c1811;
+
+  /* Palet Aroma Cafe */
+  --color-coffee-bg: #fdfbf9;
+  --color-coffee-surface: #faf5ee;
+  --color-coffee-border: #f0e6da;
+  --color-coffee-primary: #5d3825;
+  --color-coffee-accent: #8f593e;
+  --color-coffee-text: #2b1d16;
 }
 
 @layer base {
   body {
-    @apply bg-slate-50 text-slate-900 antialiased font-sans;
+    @apply bg-[#FDFBF9] text-[#2B1D16] antialiased font-sans;
   }
 }
 
@@ -149,11 +157,11 @@
     animation: pos-toast-in 0.18s ease-out;
   }
 
-  /* Latar denah meja: garis grid halus seperti blueprint kafe. */
+  /* Latar denah meja: garis grid halus bernuansa kopi hangat. */
   .floor-grid {
     background-image:
-      linear-gradient(to right, rgba(148, 163, 184, 0.22) 1px, transparent 1px),
-      linear-gradient(to bottom, rgba(148, 163, 184, 0.22) 1px, transparent 1px);
+      linear-gradient(to right, rgba(143, 89, 62, 0.12) 1px, transparent 1px),
+      linear-gradient(to bottom, rgba(143, 89, 62, 0.12) 1px, transparent 1px);
     background-size: 22px 22px;
   }
 }

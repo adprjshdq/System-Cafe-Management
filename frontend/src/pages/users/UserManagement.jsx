@@ -274,11 +274,11 @@ export default function UserManagement() {
       )}
 
       {/* Header Page */}
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 bg-white p-6 rounded-2xl border border-slate-200/80 shadow-sm">
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 bg-white p-6 rounded-3xl border border-[#F0E6DA] shadow-xs">
         <div>
           <div className="flex items-center space-x-3">
             <div>
-              <h2 className="flex items-center gap-2 text-xl font-bold text-slate-900">
+              <h2 className="flex items-center gap-2 text-xl font-bold text-[#2B1D16]">
                 <img
                   src="/icon_user.png"
                   alt="Icon Manajemen Pengguna"
@@ -286,7 +286,7 @@ export default function UserManagement() {
                 />
                 <span>Manajemen Pengguna & Hak Akses</span>
               </h2>
-              <p className="text-xs sm:text-sm text-slate-500">
+              <p className="text-xs sm:text-sm text-[#9A8477]">
                 Kelola akun staf cafe, hak akses role (Admin, Kasir, Dapur), dan status keaktifan.
               </p>
             </div>
@@ -294,7 +294,7 @@ export default function UserManagement() {
         </div>
         <button
           onClick={handleOpenAdd}
-          className="inline-flex items-center justify-center space-x-2 px-4 py-2.5 rounded-xl bg-brand-700 hover:bg-brand-600 text-white font-semibold shadow-md shadow-brand-900/20 transition-all hover:scale-[1.02] active:scale-[0.98] text-sm shrink-0"
+          className="inline-flex items-center justify-center space-x-2 px-4 py-2.5 rounded-2xl bg-[#5D3825] hover:bg-[#4A2C1C] text-white font-semibold shadow-md shadow-[#5D3825]/20 transition-all hover:scale-[1.02] active:scale-[0.98] text-sm shrink-0"
         >
           <UserPlus className="w-4 h-4" />
           <span>Tambah Pengguna</span>

@@ -107,8 +107,8 @@ export default function CartPanel({
               onClick={() => setOrderType('dine_in')}
               aria-pressed={orderType === 'dine_in'}
               className={`flex items-center justify-center gap-1.5 rounded-xl py-2 text-xs font-bold transition-all ${orderType === 'dine_in'
-                  ? 'bg-brand-700 text-white shadow-xs'
-                  : 'bg-slate-100 text-slate-600 hover:bg-slate-200'
+                  ? 'bg-[#5D3825] text-white shadow-xs'
+                  : 'bg-[#FAF5EE] text-[#7A6354] hover:bg-[#F2E6D8]'
                 }`}
             >
               <UtensilsCrossed className="h-3.5 w-3.5" />
@@ -122,8 +122,8 @@ export default function CartPanel({
               }}
               aria-pressed={orderType === 'takeaway'}
               className={`flex items-center justify-center gap-1.5 rounded-xl py-2 text-xs font-bold transition-all ${orderType === 'takeaway'
-                  ? 'bg-brand-700 text-white shadow-xs'
-                  : 'bg-slate-100 text-slate-600 hover:bg-slate-200'
+                  ? 'bg-[#5D3825] text-white shadow-xs'
+                  : 'bg-[#FAF5EE] text-[#7A6354] hover:bg-[#F2E6D8]'
                 }`}
             >
               <Package className="h-3.5 w-3.5" />
@@ -288,9 +288,9 @@ export default function CartPanel({
             <span>Pajak Restoran (10%)</span>
             <span className="font-medium text-slate-700">{formatCurrency(taxAmount)}</span>
           </div>
-          <div className="flex items-center justify-between gap-3 border-t border-dashed border-slate-200 pt-2">
-            <span className="text-sm font-bold text-slate-900">Total Tagihan</span>
-            <span className="text-lg font-extrabold tracking-tight text-brand-700">
+          <div className="flex items-center justify-between gap-3 border-t border-dashed border-[#EBDDCF] pt-2">
+            <span className="text-sm font-bold text-[#2B1D16]">Total Tagihan</span>
+            <span className="text-lg font-extrabold tracking-tight text-[#5D3825]">
               {formatCurrency(totalAmount)}
             </span>
           </div>
@@ -300,7 +300,7 @@ export default function CartPanel({
           type="button"
           onClick={onCheckout}
           disabled={cartItems.length === 0}
-          className="mt-3 flex w-full items-center justify-center gap-2 rounded-xl bg-brand-700 py-3 text-sm font-bold text-white shadow-md shadow-brand-900/20 transition-all hover:bg-brand-600 active:scale-[0.99] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-600 focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-40"
+          className="mt-3 flex w-full items-center justify-center gap-2 rounded-2xl bg-[#5D3825] py-3 text-sm font-bold text-white shadow-md shadow-[#5D3825]/20 transition-all hover:bg-[#4A2C1C] active:scale-[0.99] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#5D3825] focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-40"
         >
           <ReceiptText className="h-4 w-4" />
           Bayar Sekarang
