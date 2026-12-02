@@ -38,17 +38,22 @@ Route::prefix('v1')->group(function () {
         Route::get('/dashboard/stats', [DashboardController::class, 'stats'])
             ->middleware('role:admin');
 
-        // Master Data Kategori & Menu — hanya admin
-        Route::middleware('role:admin')->group(function () {
+        // Master Data Kategori & Menu — admin & kasir.
+        // Kasir dapat menambah, mengubah, dan menghapus menu seperti admin.
+        Route::middleware('role:cashier')->group(function () {
             Route::post('/categories', [CategoryController::class, 'store']);
-            Route::put('/categories/{category}', [CategoryController::class, 'update']);
-            Route::delete('/categories/{category}', [CategoryController::class, 'destroy']);
 
             Route::post('/menus', [MenuController::class, 'store']);
             Route::get('/menus/{menu}', [MenuController::class, 'show']);
             Route::post('/menus/{menu}', [MenuController::class, 'update']);
             Route::patch('/menus/{menu}/toggle-availability', [MenuController::class, 'toggleAvailability']);
             Route::delete('/menus/{menu}', [MenuController::class, 'destroy']);
+        });
+
+        // Ubah & hapus kategori — hanya admin.
+        Route::middleware('role:admin')->group(function () {
+            Route::put('/categories/{category}', [CategoryController::class, 'update']);
+            Route::delete('/categories/{category}', [CategoryController::class, 'destroy']);
         });
 
         // Data Meja Kafe — Memerlukan autentikasi kasir/dapur/admin (VULN-01)
@@ -73,9 +78,9 @@ Route::prefix('v1')->group(function () {
         Route::get('/orders/{order}', [OrderController::class, 'show'])
             ->middleware('role:cashier,kitchen');
 
-        // Hapus riwayat pesanan — hanya admin.
+        // Hapus riwayat pesanan — admin & kasir.
         Route::delete('/orders/{order}', [OrderController::class, 'destroy'])
-            ->middleware('role:admin');
+            ->middleware('role:cashier');
 
         // Buat pesanan: kasir (POS dari meja).
         Route::post('/orders', [OrderController::class, 'store'])

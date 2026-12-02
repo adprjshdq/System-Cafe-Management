@@ -1,10 +1,10 @@
 // Sumber tunggal hak akses halaman per role.
 // Dipakai oleh route guard di App.jsx dan filter menu di Sidebar.jsx.
 export const ROUTE_ACCESS = {
-  '/': ['admin'],
+  '/dashboard': ['admin'],
   '/pos': ['admin', 'cashier'],
   '/kitchen': ['admin', 'kitchen'],
-  '/menus': ['admin'],
+  '/menus': ['admin', 'cashier'],
   '/tables': ['admin', 'cashier'],
   '/orders': ['admin', 'cashier'],
   '/users': ['admin'],
@@ -12,7 +12,7 @@ export const ROUTE_ACCESS = {
 
 // Halaman tujuan ketika role membuka halaman yang bukan haknya.
 export const ROLE_HOME = {
-  admin: '/',
+  admin: '/dashboard',
   cashier: '/pos',
   kitchen: '/kitchen',
 };

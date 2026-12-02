@@ -127,17 +127,61 @@ class RoleAuthorizationTest extends TestCase
             ->assertForbidden();
     }
 
-    public function test_only_admin_can_manage_menu_catalog(): void
+    public function test_admin_and_cashier_can_manage_menu_catalog_but_kitchen_cannot(): void
     {
-        $this->actingAs($this->userWithRole('admin'), 'sanctum')
-            ->postJson('/api/v1/categories', ['name' => 'QA Admin Category'])
-            ->assertCreated();
-
-        foreach (['cashier', 'kitchen'] as $role) {
+        foreach (['admin', 'cashier'] as $role) {
             $this->actingAs($this->userWithRole($role), 'sanctum')
-                ->postJson('/api/v1/categories', ['name' => 'QA '.$role])
-                ->assertForbidden();
+                ->postJson('/api/v1/categories', ['name' => 'QA '.$role.' Category'])
+                ->assertCreated();
         }
+
+        $this->actingAs($this->userWithRole('kitchen'), 'sanctum')
+            ->postJson('/api/v1/categories', ['name' => 'QA Kitchen Category'])
+            ->assertForbidden();
+    }
+
+    public function test_cashier_can_create_update_and_delete_menu(): void
+    {
+        $cashier = $this->userWithRole('cashier');
+
+        $categoryId = $this->actingAs($cashier, 'sanctum')
+            ->postJson('/api/v1/categories', ['name' => 'QA Kasir Category'])
+            ->assertCreated()
+            ->json('data.id');
+
+        $menuId = $this->actingAs($cashier, 'sanctum')
+            ->postJson('/api/v1/menus', [
+                'category_id' => $categoryId,
+                'name' => 'Menu Kasir',
+                'price' => 18000,
+                'cost_price' => 7000,
+                'is_available' => true,
+                'stock' => 5,
+            ])
+            ->assertCreated()
+            ->json('data.id');
+
+        $this->actingAs($cashier, 'sanctum')
+            ->postJson("/api/v1/menus/{$menuId}", [
+                'category_id' => $categoryId,
+                'name' => 'Menu Kasir Diperbarui',
+                'price' => 20000,
+                'cost_price' => 8000,
+                'is_available' => true,
+                'stock' => 4,
+            ])
+            ->assertOk();
+
+        $this->assertDatabaseHas('menus', [
+            'id' => $menuId,
+            'name' => 'Menu Kasir Diperbarui',
+        ]);
+
+        $this->actingAs($cashier, 'sanctum')
+            ->deleteJson("/api/v1/menus/{$menuId}")
+            ->assertOk();
+
+        $this->assertDatabaseMissing('menus', ['id' => $menuId]);
     }
 
     public function test_kitchen_can_read_orders_but_cannot_create_them(): void
@@ -206,27 +250,35 @@ class RoleAuthorizationTest extends TestCase
             ->assertOk();
     }
 
-    public function test_only_admin_can_delete_orders(): void
+    public function test_admin_and_cashier_can_delete_orders_but_kitchen_cannot(): void
     {
-        $order = $this->makeOrder();
+        $cashierOrder = $this->makeOrder();
 
-        foreach (['cashier', 'kitchen'] as $role) {
-            $this->actingAs($this->userWithRole($role), 'sanctum')
-                ->deleteJson("/api/v1/orders/{$order->id}")
-                ->assertForbidden();
-        }
+        $this->actingAs($this->userWithRole('cashier'), 'sanctum')
+            ->deleteJson("/api/v1/orders/{$cashierOrder->id}")
+            ->assertOk();
 
-        $this->assertDatabaseHas('orders', ['id' => $order->id]);
+        $this->assertDatabaseMissing('orders', ['id' => $cashierOrder->id]);
+
+        $kitchenOrder = $this->makeOrder();
+
+        $this->actingAs($this->userWithRole('kitchen'), 'sanctum')
+            ->deleteJson("/api/v1/orders/{$kitchenOrder->id}")
+            ->assertForbidden();
+
+        $this->assertDatabaseHas('orders', ['id' => $kitchenOrder->id]);
+
+        $adminOrder = $this->makeOrder();
 
         $this->actingAs($this->userWithRole('admin'), 'sanctum')
-            ->deleteJson("/api/v1/orders/{$order->id}")
+            ->deleteJson("/api/v1/orders/{$adminOrder->id}")
             ->assertOk()
             ->assertJson([
                 'success' => true,
                 'message' => 'Pesanan berhasil dihapus',
             ]);
 
-        $this->assertDatabaseMissing('orders', ['id' => $order->id]);
+        $this->assertDatabaseMissing('orders', ['id' => $adminOrder->id]);
     }
 
     public function test_deleting_active_order_restores_stock_and_frees_table(): void

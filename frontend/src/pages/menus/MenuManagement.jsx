@@ -151,6 +151,17 @@ export default function MenuManagement() {
     setEditingMenu(null);
   };
 
+  const handleCreateCategory = async (name) => {
+    const response = await api.post('/v1/categories', { name });
+    const category = response.data?.data;
+
+    if (category?.id) {
+      setCategories((previous) => [category, ...previous]);
+    }
+
+    return category;
+  };
+
   const handleSaveMenu = async (payload) => {
     try {
       if (editingMenu) {
@@ -595,6 +606,7 @@ export default function MenuManagement() {
           categories={categories}
           onClose={handleCloseForm}
           onSave={handleSaveMenu}
+          onCreateCategory={handleCreateCategory}
         />
       )}
 

@@ -17,7 +17,7 @@ import ConfirmDialog from '../menus/ConfirmDialog';
 
 export default function OrderHistory() {
   const { role } = useAuth();
-  const canDelete = role === 'admin';
+  const canDelete = role === 'admin' || role === 'cashier';
 
   const [orders, setOrders] = useState([]);
   const [search, setSearch] = useState('');

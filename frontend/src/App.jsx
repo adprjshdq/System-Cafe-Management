@@ -6,6 +6,8 @@ import { ROUTE_ACCESS, ROLE_HOME } from './config/access';
 
 import MainLayout from './layouts/MainLayout';
 import Login from './pages/auth/Login';
+import LandingPage from './pages/landing/LandingPage';
+import MenuMonitor from './pages/menus/MenuMonitor';
 import Dashboard from './pages/dashboard/Dashboard';
 import PosPage from './pages/pos/PosPage';
 import KitchenDisplay from './pages/kitchen/KitchenDisplay';
@@ -44,12 +46,15 @@ export default function App() {
       <CartProvider>
         <BrowserRouter>
           <Routes>
+            {/* Landing page & Menu Monitor publik */}
+            <Route path="/" element={<LandingPage />} />
+            <Route path="/menu-monitor" element={<MenuMonitor />} />
+
             {/* Route Login */}
             <Route path="/login" element={<Login />} />
 
             {/* Protected Routes didalam MainLayout */}
             <Route
-              path="/"
               element={
                 <ProtectedRoute>
                   <MainLayout />
@@ -57,15 +62,15 @@ export default function App() {
               }
             >
               <Route
-                index
+                path="/dashboard"
                 element={
-                  <RoleRoute path="/">
+                  <RoleRoute path="/dashboard">
                     <Dashboard />
                   </RoleRoute>
                 }
               />
               <Route
-                path="pos"
+                path="/pos"
                 element={
                   <RoleRoute path="/pos">
                     <PosPage />
@@ -73,7 +78,7 @@ export default function App() {
                 }
               />
               <Route
-                path="kitchen"
+                path="/kitchen"
                 element={
                   <RoleRoute path="/kitchen">
                     <KitchenDisplay />
@@ -81,7 +86,7 @@ export default function App() {
                 }
               />
               <Route
-                path="menus"
+                path="/menus"
                 element={
                   <RoleRoute path="/menus">
                     <MenuManagement />
@@ -89,7 +94,7 @@ export default function App() {
                 }
               />
               <Route
-                path="tables"
+                path="/tables"
                 element={
                   <RoleRoute path="/tables">
                     <TableManagement />
@@ -97,7 +102,7 @@ export default function App() {
                 }
               />
               <Route
-                path="orders"
+                path="/orders"
                 element={
                   <RoleRoute path="/orders">
                     <OrderHistory />
@@ -105,7 +110,7 @@ export default function App() {
                 }
               />
               <Route
-                path="users"
+                path="/users"
                 element={
                   <RoleRoute path="/users">
                     <UserManagement />

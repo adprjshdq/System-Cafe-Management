@@ -24,6 +24,16 @@
 }
 
 @layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+  }
+
   body {
     @apply bg-[#FDFBF9] text-[#2B1D16] antialiased font-sans;
   }
@@ -163,5 +173,74 @@
       linear-gradient(to right, rgba(143, 89, 62, 0.12) 1px, transparent 1px),
       linear-gradient(to bottom, rgba(143, 89, 62, 0.12) 1px, transparent 1px);
     background-size: 22px 22px;
+  }
+
+  /* Animasi Landing Page */
+  @keyframes landing-float-a {
+    0%,
+    100% {
+      transform: translateY(0px) rotate(0deg);
+    }
+    50% {
+      transform: translateY(-10px) rotate(2deg);
+    }
+  }
+
+  @keyframes landing-float-b {
+    0%,
+    100% {
+      transform: translateY(0px) rotate(0deg);
+    }
+    50% {
+      transform: translateY(9px) rotate(-2deg);
+    }
+  }
+
+  @keyframes landing-fade-up {
+    from {
+      opacity: 0;
+      transform: translateY(18px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  @keyframes landing-aroma-pulse {
+    0%,
+    100% {
+      opacity: 0.35;
+      transform: scale(0.97);
+    }
+    50% {
+      opacity: 0.65;
+      transform: scale(1.04);
+    }
+  }
+
+  .animate-landing-float-a {
+    animation: landing-float-a 6.5s ease-in-out infinite;
+  }
+
+  .animate-landing-float-b {
+    animation: landing-float-b 7.5s ease-in-out infinite;
+  }
+
+  .animate-landing-fade-up {
+    animation: landing-fade-up 0.65s cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+
+  .animate-landing-aroma {
+    animation: landing-aroma-pulse 5s ease-in-out infinite;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-landing-float-a,
+  .animate-landing-float-b,
+  .animate-landing-fade-up,
+  .animate-landing-aroma {
+    animation: none !important;
   }
 }

@@ -9,7 +9,7 @@ export default function MainLayout() {
 
   const getPageTitle = (pathname) => {
     switch (pathname) {
-      case '/':
+      case '/dashboard':
         return 'Dashboard';
       case '/pos':
         return 'Food Order / POS';

@@ -27,7 +27,7 @@ export default function Sidebar({ open = false, onClose }) {
 
   // Menu items grouped exactly matching the reference design ("MENU" and "OTHERS")
   const primaryNavItems = [
-    { label: 'Dashboard', path: '/', icon: Coffee },
+    { label: 'Dashboard', path: '/dashboard', icon: Coffee },
     { label: 'Food Order', path: '/pos', icon: ShoppingBag },
     { label: 'Manage Menu', path: '/menus', icon: UtensilsCrossed },
     { label: 'Customer Review', path: '/orders', icon: ClipboardList },
@@ -116,7 +116,7 @@ export default function Sidebar({ open = false, onClose }) {
                 <NavLink
                   key={item.path}
                   to={item.path}
-                  end={item.path === '/'}
+                  end={item.path === '/dashboard'}
                   onClick={onClose}
                   className={({ isActive }) =>
                     `flex items-center space-x-3 px-3.5 py-2.5 rounded-2xl text-xs font-medium transition-all ${isActive

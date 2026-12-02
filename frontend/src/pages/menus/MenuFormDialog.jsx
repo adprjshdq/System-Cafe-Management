@@ -28,9 +28,10 @@ const inputClass =
 
 const labelClass = 'mb-1.5 block text-xs font-semibold text-slate-700';
 
-export default function MenuFormDialog({ menu, categories, onClose, onSave }) {
+export default function MenuFormDialog({ menu, categories, onClose, onSave, onCreateCategory }) {
   const isEditing = Boolean(menu);
   const fileInputRef = useRef(null);
+  const newCategoryInputRef = useRef(null);
 
   const [formData, setFormData] = useState(() => ({
     name: menu?.name || '',
@@ -47,6 +48,8 @@ export default function MenuFormDialog({ menu, categories, onClose, onSave }) {
   const [formError, setFormError] = useState('');
   const [saving, setSaving] = useState(false);
   const [dragging, setDragging] = useState(false);
+  const [creatingCategory, setCreatingCategory] = useState(false);
+  const [newCategoryName, setNewCategoryName] = useState('');
 
   const margin = getMargin(formData);
   const hasPrice = Number(formData.price) > 0;
@@ -79,6 +82,10 @@ export default function MenuFormDialog({ menu, categories, onClose, onSave }) {
 
   const updateField = (field) => (event) =>
     setFormData((previous) => ({ ...previous, [field]: event.target.value }));
+
+  useEffect(() => {
+    if (creatingCategory) newCategoryInputRef.current?.focus();
+  }, [creatingCategory]);
 
   const applyFile = (file) => {
     setImageError('');
@@ -123,12 +130,39 @@ export default function MenuFormDialog({ menu, categories, onClose, onSave }) {
   const handleSubmit = async (event) => {
     event.preventDefault();
     setFormError('');
+
+    const categoryName = newCategoryName.trim();
+
+    if (creatingCategory && !categoryName) {
+      setFormError('Nama kategori baru wajib diisi.');
+      return;
+    }
+
     setSaving(true);
+    let categoryCreated = false;
 
     try {
+      let categoryId = formData.category_id;
+
+      if (creatingCategory) {
+        const createdCategory = await onCreateCategory(categoryName);
+
+        if (!createdCategory?.id) {
+          throw new Error('Kategori baru tidak diterima dari server.');
+        }
+
+        categoryCreated = true;
+        categoryId = String(createdCategory.id);
+        // Pindahkan pilihan ke kategori yang baru dibuat agar percobaan ulang
+        // tidak membuat kategori duplikat bila penyimpanan menu gagal.
+        setFormData((previous) => ({ ...previous, category_id: categoryId }));
+        setCreatingCategory(false);
+        setNewCategoryName('');
+      }
+
       const payload = {
         name: formData.name.trim(),
-        category_id: formData.category_id,
+        category_id: categoryId,
         price: Number(formData.price),
         cost_price: formData.cost_price === '' ? 0 : Number(formData.cost_price),
         stock: formData.stock === '' ? null : Number(formData.stock),
@@ -147,11 +181,11 @@ export default function MenuFormDialog({ menu, categories, onClose, onSave }) {
       const firstFieldError = responseData?.errors
         ? Object.values(responseData.errors).flat()?.[0]
         : null;
-      setFormError(
-        firstFieldError ||
-        responseData?.message ||
-        'Gagal menyimpan menu. Periksa kembali data Anda.'
-      );
+      const fallbackMessage =
+        creatingCategory && !categoryCreated
+          ? 'Gagal menyimpan kategori baru. Periksa koneksi server lalu coba lagi.'
+          : 'Gagal menyimpan menu. Periksa kembali data Anda.';
+      setFormError(firstFieldError || responseData?.message || fallbackMessage);
     } finally {
       setSaving(false);
     }
@@ -352,25 +386,60 @@ export default function MenuFormDialog({ menu, categories, onClose, onSave }) {
                 </div>
 
                 <div>
-                  <label htmlFor="menu-category" className={labelClass}>
-                    Kategori <span className="text-rose-500">*</span>
-                  </label>
-                  <select
-                    id="menu-category"
-                    required
-                    value={formData.category_id}
-                    onChange={updateField('category_id')}
-                    className={inputClass}
-                  >
-                    <option value="" disabled>
-                      Pilih kategori
-                    </option>
-                    {categories.map((category) => (
-                      <option key={category.id} value={category.id}>
-                        {category.name}
+                  <div className="mb-1.5 flex items-center justify-between gap-2">
+                    <label
+                      htmlFor={creatingCategory ? 'menu-new-category' : 'menu-category'}
+                      className="text-xs font-semibold text-slate-700"
+                    >
+                      Kategori <span className="text-rose-500">*</span>
+                    </label>
+                    <button
+                      type="button"
+                      onClick={() => {
+                        setCreatingCategory((previous) => !previous);
+                        setNewCategoryName('');
+                        setFormError('');
+                      }}
+                      className="inline-flex items-center gap-1 text-[10px] font-bold text-[#77422D] transition-colors hover:text-[#653724]"
+                    >
+                      {creatingCategory ? 'Pilih kategori yang ada' : '+ Kategori baru'}
+                    </button>
+                  </div>
+
+                  {creatingCategory ? (
+                    <>
+                      <input
+                        id="menu-new-category"
+                        ref={newCategoryInputRef}
+                        type="text"
+                        maxLength={100}
+                        value={newCategoryName}
+                        onChange={(event) => setNewCategoryName(event.target.value)}
+                        placeholder="Contoh: Kopi Susu"
+                        className={inputClass}
+                      />
+                      <p className="mt-1.5 text-[10px] leading-relaxed text-slate-400">
+                        Kategori baru dibuat otomatis saat menu disimpan.
+                      </p>
+                    </>
+                  ) : (
+                    <select
+                      id="menu-category"
+                      required
+                      value={formData.category_id}
+                      onChange={updateField('category_id')}
+                      className={inputClass}
+                    >
+                      <option value="" disabled>
+                        Pilih kategori
                       </option>
-                    ))}
-                  </select>
+                      {categories.map((category) => (
+                        <option key={category.id} value={category.id}>
+                          {category.name}
+                        </option>
+                      ))}
+                    </select>
+                  )}
                 </div>
 
                 <div className="grid grid-cols-2 gap-3">
