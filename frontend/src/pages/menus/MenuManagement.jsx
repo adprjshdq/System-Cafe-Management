@@ -58,7 +58,7 @@ export default function MenuManagement() {
       setMenus([]);
       setLoadError(
         error.response?.data?.message ||
-          'Server tidak dapat dihubungi. Daftar menu dikosongkan sampai data berhasil dimuat.'
+        'Server tidak dapat dihubungi. Daftar menu dikosongkan sampai data berhasil dimuat.'
       );
     }
   };
@@ -203,7 +203,7 @@ export default function MenuManagement() {
       showToast(
         'error',
         error.response?.data?.message ||
-          'Server tidak dapat dihubungi. Status menu belum berubah.'
+        'Server tidak dapat dihubungi. Status menu belum berubah.'
       );
     } finally {
       setTogglingId(null);
@@ -223,7 +223,7 @@ export default function MenuManagement() {
       showToast(
         'error',
         error.response?.data?.message ||
-          'Server tidak dapat dihubungi. Menu belum dihapus.'
+        'Server tidak dapat dihubungi. Menu belum dihapus.'
       );
     } finally {
       setDeleting(false);
@@ -318,8 +318,8 @@ export default function MenuManagement() {
                 aria-label="Tampilan kartu"
                 title="Tampilan kartu"
                 className={`flex h-8 w-8 items-center justify-center rounded-lg transition-colors ${view === 'grid'
-                    ? 'bg-white text-slate-900 shadow-sm'
-                    : 'text-slate-400 hover:text-slate-600'
+                  ? 'bg-white text-slate-900 shadow-sm'
+                  : 'text-slate-400 hover:text-slate-600'
                   }`}
               >
                 <LayoutGrid className="h-4 w-4" />
@@ -331,8 +331,8 @@ export default function MenuManagement() {
                 aria-label="Tampilan tabel"
                 title="Tampilan tabel"
                 className={`flex h-8 w-8 items-center justify-center rounded-lg transition-colors ${view === 'table'
-                    ? 'bg-white text-slate-900 shadow-sm'
-                    : 'text-slate-400 hover:text-slate-600'
+                  ? 'bg-white text-slate-900 shadow-sm'
+                  : 'text-slate-400 hover:text-slate-600'
                   }`}
               >
                 <List className="h-4 w-4" />
@@ -369,15 +369,15 @@ export default function MenuManagement() {
               onClick={() => setActiveCategory('all')}
               aria-pressed={activeCategory === 'all'}
               className={`inline-flex shrink-0 items-center gap-1.5 rounded-full border px-3 py-1.5 text-[11px] font-bold transition-colors ${activeCategory === 'all'
-                  ? 'border-brand-700 bg-brand-700 text-white'
-                  : 'border-slate-200 bg-white text-slate-600 hover:border-slate-300 hover:bg-slate-50'
+                ? 'border-brand-700 bg-brand-700 text-white'
+                : 'border-slate-200 bg-white text-slate-600 hover:border-slate-300 hover:bg-slate-50'
                 }`}
             >
               Semua
               <span
                 className={`rounded-full px-1.5 py-0.5 text-[10px] font-extrabold ${activeCategory === 'all'
-                    ? 'bg-white/20 text-white'
-                    : 'bg-slate-100 text-slate-500'
+                  ? 'bg-white/20 text-white'
+                  : 'bg-slate-100 text-slate-500'
                   }`}
               >
                 {menus.length}
@@ -394,8 +394,8 @@ export default function MenuManagement() {
                   onClick={() => setActiveCategory(String(category.id))}
                   aria-pressed={active}
                   className={`inline-flex shrink-0 items-center gap-1.5 rounded-full border px-3 py-1.5 text-[11px] font-bold transition-colors ${active
-                      ? 'border-brand-700 bg-brand-700 text-white'
-                      : 'border-slate-200 bg-white text-slate-600 hover:border-slate-300 hover:bg-slate-50'
+                    ? 'border-brand-700 bg-brand-700 text-white'
+                    : 'border-slate-200 bg-white text-slate-600 hover:border-slate-300 hover:bg-slate-50'
                     }`}
                 >
                   {category.name}
@@ -555,8 +555,8 @@ export default function MenuManagement() {
                             aria-pressed={Boolean(menu.is_available)}
                             aria-label={`Ubah ketersediaan ${menu.name}`}
                             className={`inline-flex items-center gap-1.5 rounded-full px-2.5 py-1 text-[10px] font-bold transition-colors disabled:cursor-wait disabled:opacity-60 ${menu.is_available
-                                ? 'bg-emerald-100 text-emerald-800 hover:bg-emerald-200'
-                                : 'bg-rose-100 text-rose-800 hover:bg-rose-200'
+                              ? 'bg-emerald-100 text-emerald-800 hover:bg-emerald-200'
+                              : 'bg-rose-100 text-rose-800 hover:bg-rose-200'
                               }`}
                           >
                             {togglingId === menu.id ? (
@@ -641,8 +641,8 @@ export default function MenuManagement() {
           >
             <span
               className={`flex h-8 w-8 shrink-0 items-center justify-center rounded-lg ${toast.type === 'error'
-                  ? 'bg-rose-100 text-rose-600'
-                  : 'bg-emerald-100 text-emerald-600'
+                ? 'bg-rose-100 text-rose-600'
+                : 'bg-emerald-100 text-emerald-600'
                 }`}
             >
               {toast.type === 'error' ? (

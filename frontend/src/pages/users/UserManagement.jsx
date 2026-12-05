@@ -96,7 +96,7 @@ export default function UserManagement() {
       setUsers([]);
       setLoadError(
         err.response?.data?.message ||
-          'Server tidak dapat dihubungi. Daftar pengguna dikosongkan sampai data berhasil dimuat.'
+        'Server tidak dapat dihubungi. Daftar pengguna dikosongkan sampai data berhasil dimuat.'
       );
     } finally {
       setLoading(false);
@@ -183,10 +183,10 @@ export default function UserManagement() {
         .join(', ');
       setErrorMsg(
         err.response?.data?.message ||
-          validationErrors ||
-          (err.request
-            ? 'Server tidak dapat dihubungi. Data pengguna belum tersimpan.'
-            : 'Terjadi kesalahan saat menyimpan data.')
+        validationErrors ||
+        (err.request
+          ? 'Server tidak dapat dihubungi. Data pengguna belum tersimpan.'
+          : 'Terjadi kesalahan saat menyimpan data.')
       );
     }
   };
@@ -205,7 +205,7 @@ export default function UserManagement() {
       showToast(
         'error',
         err.response?.data?.message ||
-          'Server tidak dapat dihubungi. Status pengguna belum berubah.'
+        'Server tidak dapat dihubungi. Status pengguna belum berubah.'
       );
     }
   };
@@ -260,9 +260,8 @@ export default function UserManagement() {
       {toast && (
         <div
           role={toast.type === 'error' ? 'alert' : 'status'}
-          className={`fixed top-20 right-6 z-50 flex items-center space-x-2 px-4 py-3 rounded-xl shadow-xl animate-fade-in text-sm font-medium text-white ${
-            toast.type === 'error' ? 'bg-rose-600' : 'bg-emerald-600'
-          }`}
+          className={`fixed top-20 right-6 z-50 flex items-center space-x-2 px-4 py-3 rounded-xl shadow-xl animate-fade-in text-sm font-medium text-white ${toast.type === 'error' ? 'bg-rose-600' : 'bg-emerald-600'
+            }`}
         >
           {toast.type === 'error' ? (
             <AlertCircle className="w-5 h-5 text-white" />
